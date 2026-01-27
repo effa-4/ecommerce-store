@@ -1,70 +1,99 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>All Products - E-Commerce Store</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    {{-- nav header --}}
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a href="/" class="navbar-brand">E-Commerce</a>
-            <a href="/cart" class="btn btn-outline-light">
-                🛒
-                @php
-                    $cart = session()->get('cart', []);
-                    $itemCount = array_sum(array_column($cart, 'quantity'));
-                @endphp
-                <span class="badge bg-danger">{{ $itemCount }}</span>
-            {{-- </a> --}}
-        </div>
-    </nav>
+@extends('layouts.app')
 
-    {{-- main content --}}
-    <div class="container my-5">
-        <div class="mb-4">
-            <a href="/" class="btn btn-secondary btn-sm">Back to Home</a>
-        </div>
+@section('title', 'All Products - E-Commerce Store')
 
-        <h1 class="mb-4">All Products</h1>
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="/">Home</a></li>
+    <li class="breadcrumb-item active">All Products</li>
+@endsection
 
-        <p class="text-muted mb-4">
-            Showing {{ count($products) }}
-            {{ count($products) == 1 ? 'product' : 'products' }}
+@section('content')
+    <div class="mb-4">
+        <h1>All Products</h1>
+        <p class="text-muted">
+            {{ count($products) }}
+            {{ count($products) == 1 ? 'product' : 'products' }} available
         </p>
+    </div>
 
-        @if(count($products) > 0)
-            <div class="row">
-                @foreach ($products as $product)
-                    <div class="col-md-4 mb-3">
-                        <div class="card h-100">
-                            <div class="card-body">
-                                <h5 class="card-title">{{ $product->name }}</h5>
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
 
-                                @if($product->category)
-                                    <span class="badge bg-info mb-2">{{ $product->category->name }}</span>
+    @if (session('error'))
+        <div class="alert alert-danger alert-dismissible fade show">
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
+    {{-- products grid --}}
+    @if(count($products) > 0)
+        <div class="row">
+            @foreach ($products as $product)
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+
+                        {{-- product image placeholder --}}
+                        <div class="bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <span class="text-muted">Image</span>
+                        </div>
+
+                        <div class="card-body">
+
+                            {{-- category badge --}}
+                            @if($product->category)
+                                <span class="badge bg-info text-dark mb-2">{{ $product->category->name }}</span>
+                            @endif
+
+                            <h5 class="card-title">{{ $product->name }}</h5>
+                            <p class="card-text text-muted">{{ Str::limit($product->description, 100) }}</p>
+
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="h4 mb-0 text-primary">${{ number_format($product->price, 2) }}</span>
+                                <span class="badge {{ $product->stock > 0 ? 'bg-success' : 'bg-danger' }}">
+                                    @if($product->stock > 0)
+                                        In Stock ({{ $product->stock }})
+                                    @else
+                                        Out of Stock
+                                    @endif
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-white">
+                            <div class="d-grid gap-2">
+                                <a href="/products/{{ $product->id }}" class="btn btn-outline-primary btn-sm">
+                                    View Details
+                                </a>
+                                @if($product->stock > 0)
+                                    <a href="/cart/add/{{ $product->id }}" class="btn btn-primary btn-sm">
+                                        Add to Cart
+                                    </a>
+                                @else
+                                    <button class="btn btn-secondary btn-sm" disabled>
+                                        Out of Stock
+                                    </button>
                                 @endif
-
-                                <p class="card-text">{{ Str::limit($product->description) }}</p>
-                                <p class="card-text text-success fw-bold">${{ number_format($product->price, 2) }}</p>
-                                <p class="card-text text-muted mb-0">Qty: {{ $product->stock }}</p>
-
-                                <div class="mt-2">
-                                    <a href="/products/{{ $product->id }}" class="btn btn-primary btn-sm">View Details</a>
-                                    <a href="/cart/add/{{ $product->id }}" class="btn btn-success btn-sm">Add to Cart</a>
-                                </div>
                             </div>
                         </div>
                     </div>
-                @endforeach
-            </div>
-        @else
-            <div class="alert alert-info">No products available yet.</div>
-        @endif
-    </div>
+                </div>
+            @endforeach
+        </div>
+    @else
+        <div class="alert alert-warning">
+            <h4>No Products Available</h4>
+            <p>There are no products in the store yet. Check back soon!</p>
+            <a href="/" class="btn btn-primary">Back to Home</a>
+        </div>
+    @endif
 
-</body>
-</html>
+    {{-- back Button --}}
+    <div class="mt-4">
+        <a href="/" class="btn btn-outline-secondary">Back to Home</a>
+    </div>
+@endsection

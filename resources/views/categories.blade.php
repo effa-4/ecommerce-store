@@ -1,29 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Categories - E-Commerce Store</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    {{-- header --}}
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a href="/" class="navbar-brand">E-Commerce</a>
-            <a href="/cart" class="btn btn-outline-light">
-                🛒
-                @php
-                    $cart = session()->get('cart', []);
-                    $itemCount = array_sum(array_column($cart, 'quantity'));
-                @endphp
-                <span class="badge bg-danger">{{ $itemCount }}</span>
-            </a>
-        </div>
-    </nav>
+@extends('layouts.app')
 
-    <div class="container my-5">
+@section('title', 'Categories - E-Commerce Store')
+
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="/">Home</a></li>
+    <li class="breadcrumb-item active">Categories</li>
+@endsection
+
+@section('content')
         <h1 class="mb-4">Browse by Category</h1>
 
         @if (count($categories) > 0)
@@ -54,6 +38,4 @@
             No categories available yet.
         </div>
         @endif
-    </div>
-</body>
-</html>
+@endsection
