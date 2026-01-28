@@ -1,32 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>{{ $product->name }} -E-Commerce Store</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    {{-- header --}}
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a href="/" class="navbar-brand">E-Commerce</a>
-            <a href="/cart" class="btn btn-outline-light">
-                🛒
-                @php
-                    $cart = session()->get('cart', []);
-                    $itemCount = array_sum(array_column($cart, 'quantity'));
-                @endphp
-                <span class="badge bg-danger">{{ $itemCount }}</span>
-            </a>
-        </div>
-    </nav>
+{{-- @extends('layouts.app')
 
-    {{-- main content --}}
-    <div class="container my-5">
-        <a href="/" class="btn btn-secondary mb-4">Back to Products</a>
+@extends('title', $product->name . ' - E-Commerce Store')
 
+@section('content')
         <div class="row">
 
             <div class="col-md-6 mb-4">
@@ -68,6 +44,84 @@
 
             </div>
         </div>
+@endsection --}}
+
+
+@extends('layouts.app')
+
+@section('title', $product->name . ' - E-Commerce Store')
+
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="/">Home</a></li>
+    <li class="breadcrumb-item"><a href="/all-products">Products</a></li>
+    @if($product->category)
+        <li class="breadcrumb-item">
+            <a href="/categories/{{ $product->category->slug }}">{{ $product->category->name }}</a>
+        </li>
+    @endif
+    <li class="breadcrumb-item active">{{ $product->name }}</li>
+@endsection
+
+@section('content')
+    <div class="row">
+        {{-- Product Image --}}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 400px;">
+                    <span class="text-muted" style="font-size: 4rem;">Image</span>
+                </div>
+            </div>
+        </div>
+
+        {{-- Product Details --}}
+        <div class="col-md-6">
+            @if($product->category)
+                <div class="mb-3">
+                    <a href="/categories/{{ $product->category->slug }}" class="badge bg-info text-dark text-decoration-none fs-6">
+                        {{ $product->category->name }}
+                    </a>
+                </div>
+            @endif
+
+            <h1 class="mb-3">{{ $product->name }}</h1>
+            <div class="mb-3">
+                <span class="h2 text-primary">${{ number_format($product->price, 2) }}</span>
+            </div>
+            <div class="mb-4">
+                @if($product->stock > 0)
+                    <span class="badge bg-success fs-6">
+                        In Stock ({{ $product->stock }} available)
+                    </span>
+                @else
+                    <span class="badge bg-danger fs-6">
+                        Out of Stock
+                    </span>
+                @endif
+            </div>
+
+            <div class="mb-4">
+                <h5>Description</h5>
+                <p class="lead">{{ $product->description }}</p>
+            </div>
+
+
+            <div class="d-grid gap-2 mb-3">
+                @if($product->stock > 0)
+                    <a href="/cart/add/{{ $product->id }}" class="btn btn-primary btn-lg">
+                        Add to Cart
+                    </a>
+                @else
+                    <button class="btn btn-secondary btn-lg" disabled>
+                        Out of Stock
+                    </button>
+                @endif
+            </div>
+
+            <div class="d-grid">
+                <a href="{{ url()->previous() }}" class="btn btn-outline-secondary">
+                    Back
+                </a>
+            </div>
+        </div>
     </div>
-</body>
-</html>
+@endsection
