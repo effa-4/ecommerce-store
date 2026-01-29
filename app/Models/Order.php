@@ -9,6 +9,7 @@ class Order extends Model
 {
     use HasFactory;
     protected $fillable = [
+        'user_id',
         'order_number',
         'customer_name',
         'shipping_fee',
@@ -24,9 +25,9 @@ class Order extends Model
         'total' => 'decimal:2'
     ];
 
-    public function product()
+    public function user()
     {
-        return $this->belongsTo(Product::class, 'product_id', 'order_products') -> withPivot('quantity','price');
+        return $this->belongsTo(User::class);
     }
 
     public function orderItems()
