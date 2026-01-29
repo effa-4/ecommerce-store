@@ -136,6 +136,7 @@ Route::post('/checkout', function(Illuminate\Http\Request $request) {
         $order_number = 'ORDER-' . Str::upper(Str::random(5));
 
         $order = Order::create([
+            'user_id' => auth()->id(),
             'order_number' => $order_number,
             'customer_name' => $request->customer_name,
             'phone_number' => $request->phone_number,
@@ -169,3 +170,16 @@ Route::post('/checkout', function(Illuminate\Http\Request $request) {
     return redirect('/checkout')->with('error', 'Order failed. Please try again.');
     }
 });
+
+
+// authentication routes
+require __DIR__.'/auth.php';
+
+
+// dashboard (protected route)
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', function() {
+        return view('dashboard');
+    })->name('dashboard');
+});
+
