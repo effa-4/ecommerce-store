@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('product_listing', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table) {
             $table->decimal('price',8, 2)->change();
         });
     }
@@ -21,7 +21,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('product_listing', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table) {
             $table->dstring('price')->change();
         });
 

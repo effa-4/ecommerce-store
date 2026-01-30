@@ -16,6 +16,13 @@
             transform: translateY(-5px);
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
+        .card img {
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
     </style>
 
 </head>
@@ -28,7 +35,7 @@
                     <div class="d-flex align-items-center gap-3">
             {{-- Cart Button --}}
             <a href="/cart" class="btn btn-outline-light">
-                🛒
+                🛒 Cart
                 @php
                     $cart = session()->get('cart', []);
                     $itemCount = array_sum(array_column($cart, 'quantity'));
@@ -45,6 +52,7 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" href="/dashboard">Dashboard</a></li>
+                        <li><a class="dropdown-item" href="/my-orders">My Orders</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li>
                             <form method="POST" action="/logout">

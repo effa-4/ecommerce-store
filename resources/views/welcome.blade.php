@@ -51,9 +51,19 @@
                 @foreach ($products as $product)
                     <div class="col-md-4 mb-4">
                         <div class="card h-100">
-                            <div class="bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
-                                <span class="text=muted">Image</span>
-                            </div>
+
+
+                            {{-- images --}}
+                            @if ($product->hasMedia('product-images'))
+                                <img src="{{ $product->getFirstMediaUrl('product-images') }}"
+                                    class="card-img-top"
+                                    alt="{{ $product->name }}"
+                                    style="height: 200px; object-fit: cover;">
+                            @else
+                                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    <span class="text-muted">No image</span>
+                                </div>
+                            @endif
 
                             <div class="card-body">
                                 @if($product->category)

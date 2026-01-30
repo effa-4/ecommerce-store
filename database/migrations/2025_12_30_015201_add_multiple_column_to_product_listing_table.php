@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('product_listing', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table) {
             $table->text('description')->after('name');
             $table->integer('stock')->after('price');
         });
@@ -22,7 +22,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('product_listing', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table) {
             $table->dropColumn(['decription','stock']);
         });
     }

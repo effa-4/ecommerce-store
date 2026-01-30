@@ -25,7 +25,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            $table->foreignId('product_id')->after('order_number')->constrained('product_listing');
+            $table->foreignId('product_id')->after('order_number')->constrained('products');
             $table->integer('quantity')->after('product_id');
             $table->decimal('price', 10, 2)->after('quantity');
         });

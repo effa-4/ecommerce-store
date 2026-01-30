@@ -1,52 +1,3 @@
-{{-- @extends('layouts.app')
-
-@extends('title', $product->name . ' - E-Commerce Store')
-
-@section('content')
-        <div class="row">
-
-            <div class="col-md-6 mb-4">
-                <div class="bg-light text-center p-5 rounded">
-                    <img src="https://via.placeholder.com/600x400/6c757d/ffffff?text={{ urlencode($product->name) }}" alt="{{ $product->name }}" class="img-fluid rounded shadow">
-                </div>
-            </div>
-
-            <div class="col-md-6">
-                <h1 class="col-mb-3">{{ $product->name }}</h1>
-
-                @if($product->category)
-                    <div class="mb-3">
-                        <span class="badge bg-info fs-6">{{ $product->category->name }}</span>
-                    </div>
-                @endif
-
-                <p class="lead mb-4">{{ $product->description }}</p>
-
-                <div class="mb-4">
-                    <h3 class="text-success mb-2">${{ number_format($product->price) }}</h3>
-                    <p class="text-muted mb-0">
-                        <strong>Available stock:</strong>
-                        @if($product->stock > 0)
-                            <span class="text-success">{{ $product->stock }} units</span>
-                        @else
-                            <span class="text-danger">Out of stock</span>
-                        @endif
-                    </p>
-                </div>
-
-                @if($product->stock > 0)
-                    <a href="/cart/add/{{ $product->id }}" class="btn btn-success btn-lg">Add to Cart</a>
-                @else
-                    <button class="btn btn-secondary btn-lg" disabled>Out of Stock</button>
-                @endif
-
-
-
-            </div>
-        </div>
-@endsection --}}
-
-
 @extends('layouts.app')
 
 @section('title', $product->name . ' - E-Commerce Store')
@@ -64,14 +15,19 @@
 
 @section('content')
     <div class="row">
-        {{-- Product Image --}}
         <div class="col-md-6 mb-4">
-            <div class="card">
-                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 400px;">
-                    <span class="text-muted" style="font-size: 4rem;">Image</span>
+            @if ($product->hasMedia('product-images'))
+                <img src="{{ $product->getFirstMediaUrl('product-images') }}"
+                    class="img-fluid rounded mb-4"
+                    alt="{{ $product->name }}"
+                    style="height: 400px; width: 100%; object-fit:cover;">
+            @else
+                <div class="bg-light d-flec align-items-center justify-content-center" style="height: 200px;">
+                    <span class="text-muted">No Image</span>
                 </div>
-            </div>
+            @endif
         </div>
+
 
         {{-- Product Details --}}
         <div class="col-md-6">

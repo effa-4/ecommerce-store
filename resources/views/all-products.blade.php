@@ -38,9 +38,16 @@
                     <div class="card h-100">
 
                         {{-- product image placeholder --}}
-                        <div class="bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
-                            <span class="text-muted">Image</span>
-                        </div>
+                        @if ($product->hasMedia('product-images'))
+                            <img src="{{ $product->getFirstMediaUrl('product-images') }}"
+                                class="card-img-top"
+                                alt="{{ $product->name }}"
+                                style="height: 200px; object-fit:cover;">
+                        @else
+                            <div class="bg-light d-flec align-items-center justify-content-center" style="height: 200px;">
+                                <span class="text-muted">No Image</span>
+                            </div>
+                        @endif
 
                         <div class="card-body">
 

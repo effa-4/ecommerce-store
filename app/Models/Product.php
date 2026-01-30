@@ -4,10 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
-class Product extends Model {
+class Product extends Model implements HasMedia {
+
+    use InteractsWithMedia;
     use HasFactory;
-    protected $table = 'product_listing';
+    protected $table = 'products';
 
     protected $fillable =
     [
@@ -34,6 +38,12 @@ class Product extends Model {
     public function orderItems()
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function registerMediaCollections(): void
+    {
+        $this->addMediaCollection('product-images')
+            ->singleFile();
     }
 
 }
