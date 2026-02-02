@@ -19,14 +19,7 @@ class ProductController extends Controller
     } //view all products
 
     public function show(Product $product) {
-        // $product = Product::find($id);
 
-        // if (!$product) {
-        //     return response()->json([
-        //         'success'=>false,
-        //         'message'=>'Product not found'
-        //     ]);
-        // }
 
         return response()->json([
             'success'=>true,

@@ -11,8 +11,12 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware): void {
-        //
+
+    //create shortcut named 'admin; that points to AdminMiddleware (now can be used in routes)
+    ->withMiddleware(function (Middleware $middleware) {
+        $middleware->alias([
+            'admin'=> \App\Http\Middleware\AdminMiddleware::class
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

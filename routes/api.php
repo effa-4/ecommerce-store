@@ -27,9 +27,3 @@ Route::get('/categories/{category}', [CategoryController::class, 'show']);
 Route::put('/categories/{category}', [CategoryController::class, 'update']);
 Route::delete('/categories/{category}', [CategoryController::class, 'delete']);
 
-// Item routes
-Route::get('/items', [ItemController::class, 'index']);
-Route::post('/items', [ItemController::class, 'create']);
-Route::get('/items/{item}', [ItemController::class, 'show']);
-Route::put('/items/{item}', [ItemController::class, 'update']);
-Route::delete('/items/{item}', [ItemController::class, 'destroy']);

@@ -25,7 +25,9 @@ class StoreProductRequest extends FormRequest
             'name'=>'required|string|max:255',
             'description'=>'nullable|string|max:1000',
             'price'=>'required|numeric|min:0',
-            'stock'=>'required|integer|min:0'
+            'stock'=>'required|integer|min:0',
+            'category_id'=> 'required|exists:categories,id',
+            'image'=>'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ];
     }
 
@@ -38,7 +40,12 @@ class StoreProductRequest extends FormRequest
             'price.min'=>'Price cannot be negative',
             'stock.required'=>'Stock quantity required',
             'stock.integer'=>'Stock quantity must be a whole number',
-            'stock.min'=>'Stock cannot be negative'
+            'stock.min'=>'Stock cannot be negative',
+            'category_id.required'=>'Please select a category',
+            'category_id.exists'=>'Selected category does not exist',
+            'image.image'=> 'Image must be an image',
+            'image.mimes'=> 'Image must be jpeg, png, jpg or gif',
+            'image.max'=> 'Image must be less than 2MB'
         ];
     }
 
