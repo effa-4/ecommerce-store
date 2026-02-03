@@ -5,8 +5,8 @@
 
 @section('content')
     <div class="row mb-4">
-        <div class="card stat-card">
-            <div class="col-md-3">
+        <div class="col-md-3">
+            <div class="card stat-card">
                 <div class="card-body">
                     <h6 class="text-muted">Total Products</h6>
                     <h2>{{ $total_products }}</h2>
@@ -18,7 +18,7 @@
             <div class="card stat-card">
                 <div class="card-body">
                     <h6 class="text-muted">Total Orders</h6>
-                    <h2>{{ $total_products }}</h2>
+                    <h2>{{ $total_orders }}</h2>
                 </div>
             </div>
         </div>
@@ -27,7 +27,7 @@
             <div class="card stat-card">
                 <div class="card-body">
                     <h6 class="text-muted">Total Revenue</h6>
-                    <h2>{{ $total_products }}</h2>
+                    <h2>{{ number_format($total_revenue, 2) }}</h2>
                 </div>
             </div>
         </div>
@@ -36,7 +36,7 @@
             <div class="card stat-card">
                 <div class="card-body">
                     <h6 class="text-muted">Total Users</h6>
-                    <h2>{{ $total_products }}</h2>
+                    <h2>{{ $total_users }}</h2>
                 </div>
             </div>
         </div>

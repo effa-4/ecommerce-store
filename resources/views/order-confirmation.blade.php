@@ -26,13 +26,14 @@
                             <h5 class="text-primary">Customer Information</h5>
                             <p class="mb-1"><strong>Order Number:</strong> {{ $order->order_number }}</p>
                             <p class="mb-1"><strong>Customer Name:</strong> {{ $order->customer_name }}</p>
+                            <p class="mb-1"><strong>Email:</strong> {{ $order->email }}</p>
                             <p class="mb-1"><strong>Phone Number:</strong> {{ $order->phone_number }}</p>
                         </div>
                         <div class="col-md-6">
                             <h5 class="text-primary">Order Information</h5>
                             <p class="mb-1"><strong>Order Date:</strong> {{ $order->created_at->format('F d, Y') }}</p>
                             <p class="mb-1"><strong>Order Time:</strong> {{ $order->created_at->format('h:i A') }}</p>
-                            <p class="mb-1"><strong>Shipping Address:</strong><br>{{ $order->shipping_address }}</p>
+                            <p class="mb-1"><strong>Shipping Address:</strong> {{ $order->shipping_address }}</p>
                         </div>
                     </div>
 

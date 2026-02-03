@@ -9,8 +9,6 @@
     </a>
 @endsection
 
-
-
 @section('content')
     <div class="card">
         <div class="card-body">
@@ -64,7 +62,10 @@
                                           onsubmit="return confirm('Delete this product?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                        <button type="submit"
+                                            class="btn btn-sm btn-danger">
+                                            Delete
+                                        </button>
                                     </form>
                                 </td>
                             </tr>
@@ -72,9 +73,9 @@
                     </tbody>
                 </table>
 
-                {{-- <div class="mt-3">
-                    {{ $products->links() }}
-                </div> --}}
+                <div class="mt-3">
+                    {{ $products->links('pagination::bootstrap-5') }}
+                </div>
             @else
                 <p class="text-muted">No products yet.</p>
             @endif

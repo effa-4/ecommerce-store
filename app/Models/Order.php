@@ -12,6 +12,7 @@ class Order extends Model
         'user_id',
         'order_number',
         'customer_name',
+        'email',
         'shipping_fee',
         'discount_amount',
         'total',

@@ -53,19 +53,49 @@
                     <form action="/checkout" method="POST">
                         @csrf
 
+                <div class="card-body">
+                    <form action="/checkout" method="POST">
+                        @csrf
+
                         <div class="mb-3">
-                            <label class="form-label">Customer Name <span class="text-danger">*</span></label>
-                            <input type="text" name="customer_name" class="form-control" required>
+                            <label class="form-label">Full Name<span class="text-danger">*</span></label>
+                            <input type="text"
+                                name="customer_name"
+                                class="form-control"
+                                value="{{ Auth::check() ? Auth::user()->name : old('customer_name') }}"
+                                required>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Phone Number <span class="text-danger">*</span></label>
-                            <input type="tel" name="phone_number" class="form-control" required>
+                            <label class="form-label">Email Address<span class="text-danger">*</span></label>
+                            <input type="email"
+                                name="email"
+                                class="form-control"
+                                value="{{ Auth::check() ? Auth::user()->email : old('email') }}"
+                                {{ Auth::check() ? 'readonly' : '' }}
+                                required>
+                            @if(Auth::check())
+                                <small class="text-muted">Using your account email</small>
+                            @else
+                                <small class="text-muted">Order confirmation will be sent to this email</small>
+                            @endif
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Shipping Address <span class="text-danger">*</span></label>
-                            <textarea name="shipping_address" class="form-control" rows="3" required></textarea>
+                            <label class="form-label">Phone Number<span class="text-danger">*</span></label>
+                            <input type="tel"
+                                name="phone_number"
+                                class="form-control"
+                                value="{{ old('phone_number') }}"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Shipping Address<span class="text-danger">*</span></label>
+                            <textarea name="shipping_address"
+                                    class="form-control"
+                                    rows="3"
+                                    required>{{ old('shipping_address') }}</textarea>
                         </div>
 
                         <div class="mb-3">

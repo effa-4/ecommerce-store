@@ -3,7 +3,7 @@
 @section('title', 'Add Product')
 @section('page-title', 'Add New Product')
 
-@section('page=actions')
+@section('page-actions')
     <a href="{{ route('admin.products.index') }}" class="btn btn-secondary">
         Back to Products
     </a>

@@ -152,6 +152,7 @@ class WebController extends Controller
                 'user_id' => auth()->id(),
                 'order_number' => $order_number,
                 'customer_name' => $request->customer_name,
+                'email'=> $request->email,
                 'phone_number' => $request->phone_number,
                 'shipping_address' => $request->shipping_address,
                 'shipping_fee' => $shipping_fee,

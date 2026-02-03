@@ -12,9 +12,16 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $products=Product::with('category')->latest()->paginate(10);
+        $query=Product::with('category');
+
+        if ($request->has('category')) {
+            $query->where('category_id', $request->category);
+        }
+
+        $products = $query->orderBy('id','asc')->paginate(10);
+        // $products=Product::with('category')->oldest()->paginate(10);
         return view('admin.products.index', compact('products'));
     }
 
@@ -55,6 +62,19 @@ class ProductController extends Controller
                         ->with('success', 'Product updated successfully!');
     }
 
+    public function edit(Product $product)
+    {
+        $categories = Category::all();
+        return view('admin.products.edit', compact('product', 'categories'));
+    }
+
+    public function destroy(Product $product)
+    {
+        $product->clearMediaCollection('product-images');
+        $product->delete();
+        return redirect()->route('admin.products.index')
+                        ->with('success', 'Product deleted successfully');
+    }
 
     public function delete($id)
     {
