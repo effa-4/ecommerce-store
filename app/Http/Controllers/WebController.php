@@ -16,9 +16,11 @@ class WebController extends Controller
     //homepage - Show featured products and categories
     public function home()
     {
-        $categories = Category::withCount('products')->get();
+        $categories = Category::withCount('products')
+            ->limit(4)
+            ->get();
+
         $featuredProducts = Product::with('category')
-                            ->latest()
                             ->limit(6)
                             ->get();
 
@@ -192,10 +194,30 @@ class WebController extends Controller
         return view('order-confirmation',['order'=>$order]);
     }
 
-    //dashboard for uauthenticated users
+    //dashboard for authenticated users
     public function dashboard()
     {
         return view('dashboard');
+    }
+
+    //order history page
+    public function myOrders()
+    {
+        $orders = Order::where('user_id', auth()->id())
+        ->latest()
+        ->get();
+
+        return view('my-orders', compact('orders'));
+    }
+
+    //order details page
+    public function orderDetails($id) {
+        $order = Order::with('orderItems.product')
+        ->where('id',$id)
+        ->where('user_id', auth()->id())
+        ->firstOrFail();
+
+        return view('order-details', compact('order'));
     }
 
 }

@@ -27,6 +27,9 @@ Route::post('/checkout', [WebController::class, 'processCheckout']);
 //order confirmation
 Route::get('/order-confirmation/{id}', [WebController::class, 'orderConfirmation']);
 
+//order history
+Route::get('/my-orders', [WebController::class, 'orderHistory']);
+
 
 
 
@@ -40,6 +43,9 @@ require __DIR__.'/auth.php';
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [WebController::class, 'dashboard'])->name('dashboard');
     });
+
+Route::get('/my-orders', [WebController::class, 'myOrders'])->name('my-orders');
+Route::get('/my-orders/{id}', [WebController::class, 'orderDetails'])->name('orders.show');
 
 
 

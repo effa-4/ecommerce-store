@@ -17,9 +17,9 @@
                         <div class="col-md-3 mb-3">
                             <a href="/categories/{{ $category->slug }}" class="text-decoration-none">
                                 <div class="card h-100 hover-card">
-                                    <div class="bg-light d-flex align-items-center justify-content-center" style="height: 120px;">
+                                    {{-- <div class="bg-light d-flex align-items-center justify-content-center" style="height: 120px;">
                                     <span class="text=muted">Image</span>
-                                    </div>
+                                    </div> --}}
 
                                     <div class="card-body text-center">
                                         <h5 class="card-title text-dark">{{ $category->name }}</h5>
