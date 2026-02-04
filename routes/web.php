@@ -1,97 +1,102 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-USE App\Http\Controllers\WebController;
+use App\Http\Controllers\WebController;
+use App\Http\Controllers\Admin\{
+    DashboardController,
+    ProductController,
+    CategoryController,
+    OrderController,
+    UserController
+};
 
+/*
+|--------------------------------------------------------------------------
+| Public Routes
+|--------------------------------------------------------------------------
+*/
 
-//homepage
-Route::get('/', [WebController::class, 'home']);
-
-//products
-Route::get('/all-products', [WebController::class, 'allProducts']);
-Route::get('/products/{id}', [WebController::class, 'productDetails']);
-
-//categories
-Route::get('/categories', [WebController::class, 'categories']);
-Route::get('/categories/{slug}', [WebController::class, 'categoryProducts']);
-
-//cart
-Route::get('/cart', [WebController::class, 'viewCart']);
-Route::get('/cart/add/{id}', [WebController::class, 'addtoCart']);
-Route::get('/cart/remove/{id}', [WebController::class, 'removefromCart']);
-
-//checkout
-Route::get('/checkout', [WebController::class, 'showCheckout']);
-Route::post('/checkout', [WebController::class, 'processCheckout']);
-
-//order confirmation
-Route::get('/order-confirmation/{id}', [WebController::class, 'orderConfirmation']);
-
-//order history
-Route::get('/my-orders', [WebController::class, 'orderHistory']);
-
-
-
-
-//authentication routes
-require __DIR__.'/auth.php';
-
-
-
-
-//dashboard (protected route)
-Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', [WebController::class, 'dashboard'])->name('dashboard');
-    });
-
-Route::get('/my-orders', [WebController::class, 'myOrders'])->name('my-orders');
-Route::get('/my-orders/{id}', [WebController::class, 'orderDetails'])->name('orders.show');
-
-
-
-
-//admin panel routes
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-
-// Dashboard
-Route::get('/dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index'])
-    ->name('dashboard');
+// Homepage
+Route::get('/', [WebController::class, 'home'])->name('home');
 
 // Products
-Route::get('/products', [App\Http\Controllers\Admin\ProductController::class, 'index'])
-    ->name('products.index');
-Route::get('/products/create', [App\Http\Controllers\Admin\ProductController::class, 'create'])
-    ->name('products.create');
-Route::post('/products', [App\Http\Controllers\Admin\ProductController::class, 'store'])
-    ->name('products.store');
-Route::get('/products/{product}/edit', [App\Http\Controllers\Admin\ProductController::class, 'edit'])
-    ->name('products.edit');
-Route::put('/products/{product}', [App\Http\Controllers\Admin\ProductController::class, 'update'])
-    ->name('products.update');
-Route::delete('/products/{product}', [App\Http\Controllers\Admin\ProductController::class, 'destroy'])
-    ->name('products.destroy');
+Route::group(['prefix' => 'products'], function () {
+    Route::get('/all', [WebController::class, 'allProducts'])->name('products.all');
+    Route::get('/{id}', [WebController::class, 'productDetails'])->name('products.show');
+});
 
 // Categories
-Route::get('/categories', [App\Http\Controllers\Admin\CategoryController::class, 'index'])
-    ->name('categories.index');
-Route::get('/categories/create', [App\Http\Controllers\Admin\CategoryController::class, 'create'])
-    ->name('categories.create');
-Route::post('/categories', [App\Http\Controllers\Admin\CategoryController::class, 'store'])
-    ->name('categories.store');
-Route::get('/categories/{category}/edit', [App\Http\Controllers\Admin\CategoryController::class, 'edit'])
-    ->name('categories.edit');
-Route::put('/categories/{category}', [App\Http\Controllers\Admin\CategoryController::class, 'update'])
-    ->name('categories.update');
-Route::delete('/categories/{category}', [App\Http\Controllers\Admin\CategoryController::class, 'destroy'])
-    ->name('categories.destroy');
+Route::group(['prefix' => 'categories'], function () {
+    Route::get('/', [WebController::class, 'categories'])->name('categories.index');
+    Route::get('/{slug}', [WebController::class, 'categoryProducts'])->name('categories.show');
+});
 
-// Orders
-Route::get('/orders', [App\Http\Controllers\Admin\OrderController::class, 'index'])
-    ->name('orders.index');
-Route::get('/orders/{order}', [App\Http\Controllers\Admin\OrderController::class, 'show'])
-    ->name('orders.show');
+// Cart
+Route::group(['prefix' => 'cart'], function () {
+    Route::get('/', [WebController::class, 'viewCart'])->name('cart.view');
+    Route::get('/add/{id}', [WebController::class, 'addtoCart'])->name('cart.add');
+    Route::get('/remove/{id}', [WebController::class, 'removefromCart'])->name('cart.remove');
+});
 
-// Users
-Route::get('/users', [App\Http\Controllers\Admin\UserController::class, 'index'])
-    ->name('users.index');
+// Checkout
+Route::get('/checkout', [WebController::class, 'showCheckout'])->name('checkout.show');
+Route::post('/checkout', [WebController::class, 'processCheckout'])->name('checkout.process');
+Route::get('/order-confirmation/{id}', [WebController::class, 'orderConfirmation'])->name('order.confirmation');
+
+/*
+|--------------------------------------------------------------------------
+| Authentication Routes
+|--------------------------------------------------------------------------
+*/
+require __DIR__.'/auth.php';
+
+/*
+|--------------------------------------------------------------------------
+| Authenticated User Routes
+|--------------------------------------------------------------------------
+*/
+Route::group(['middleware' => 'auth'], function () {
+    Route::get('/dashboard', [WebController::class, 'dashboard'])->name('dashboard');
+    Route::get('/my-orders', [WebController::class, 'myOrders'])->name('my-orders');
+    Route::get('/my-orders/{id}', [WebController::class, 'orderDetails'])->name('orders.show');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Admin Panel Routes
+|--------------------------------------------------------------------------
+*/
+Route::group(['middleware' => ['auth', 'admin'], 'prefix' => 'admin', 'as' => 'admin.'], function () {
+
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Products Management
+    Route::group(['prefix' => 'products', 'as' => 'products.'], function () {
+        Route::get('/', [ProductController::class, 'index'])->name('index');
+        Route::get('/create', [ProductController::class, 'create'])->name('create');
+        Route::post('/', [ProductController::class, 'store'])->name('store');
+        Route::get('/{product}/edit', [ProductController::class, 'edit'])->name('edit');
+        Route::put('/{product}', [ProductController::class, 'update'])->name('update');
+        Route::delete('/{product}', [ProductController::class, 'destroy'])->name('destroy');
+    });
+
+    // Categories Management
+    Route::group(['prefix' => 'categories', 'as' => 'categories.'], function () {
+        Route::get('/', [CategoryController::class, 'index'])->name('index');
+        Route::get('/create', [CategoryController::class, 'create'])->name('create');
+        Route::post('/', [CategoryController::class, 'store'])->name('store');
+        Route::get('/{category}/edit', [CategoryController::class, 'edit'])->name('edit');
+        Route::put('/{category}', [CategoryController::class, 'update'])->name('update');
+        Route::delete('/{category}', [CategoryController::class, 'destroy'])->name('destroy');
+    });
+
+    // Orders Management
+    Route::group(['prefix' => 'orders', 'as' => 'orders.'], function () {
+        Route::get('/', [OrderController::class, 'index'])->name('index');
+        Route::get('/{order}', [OrderController::class, 'show'])->name('show');
+    });
+
+    // Users Management
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
 });
