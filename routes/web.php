@@ -19,9 +19,12 @@ use App\Http\Controllers\Admin\{
 // Homepage
 Route::get('/', [WebController::class, 'home'])->name('home');
 
+// All Products
+Route::get('/all-products', [WebController::class, 'allProducts'])->name('products.all');
+
 // Products
 Route::group(['prefix' => 'products'], function () {
-    Route::get('/all', [WebController::class, 'allProducts'])->name('products.all');
+    // Route::get('/all', [WebController::class, 'allProducts'])->name('products.all');
     Route::get('/{id}', [WebController::class, 'productDetails'])->name('products.show');
 });
 

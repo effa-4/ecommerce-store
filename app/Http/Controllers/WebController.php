@@ -30,8 +30,35 @@ class WebController extends Controller
     }
 
     //all products page
-    public function allProducts()
+    public function allProducts(Request $request)
     {
+        $query = Product::with('category');
+        if ($request->search) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->category) {
+            $query->where('category_id', $request->category);
+        }
+
+        if ($request->sort == 'price_low') {
+            $query->orderBy('price', 'asc');
+        } elseif ($request->sory == 'price_high') {
+            $query->orderBy('price', 'desc');
+        } elseif ($request->sort == 'name_asc') {
+            $query->orderBy('name', 'asc');
+        } elseif ($request->sort == 'name_desc') {
+            $query->orderBy('name', 'desc');
+        }
+
+        $products = $query->get();
+        $categories = Category::all();
+        return view('all-products', [
+            'products'=>$products,
+            'categories'=>$categories
+        ]);
+
+
         $products = Product::with('category')->get();
         return view('all-products', ['products' => $products]);
 

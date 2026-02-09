@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
 
     <style>
+
+        /* light mode */
         .hover-card {
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
@@ -23,6 +25,84 @@
         .card:hover img {
             transform: scale(1.05);
         }
+
+        /* dark mode */
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .navbar {
+            background-color: #0d0d0d !important;
+        }
+
+        body.dark-mode .card {
+            background-color: #2d2d2d;
+            color: #e0e0e0;
+            border-color: #444;
+        }
+
+        body.dark-mode .card-header {
+            background-color: #1a1a1a !important;
+            color: #e0e0e0;
+            border-bottom-color: #444;
+        }
+
+        body.dark-mode .bg-light {
+            background-color: #2d2d2d !important;
+        }
+
+        body.dark-mode .text-muted {
+            color: #999 !important;
+        }
+
+        body.dark-mode .table {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .table-hover tbody tr:hover {
+            background-color: #333;
+        }
+
+        body.dark-mode .breadcrumb {
+            background-color: #2d2d2d;
+        }
+
+        body.dark-mode .breadcrumb-item a {
+            color: #6c9eff;
+        }
+
+        body.dark-mode .alert-info {
+            background-color: #1a3a52;
+            color: #9ec5f7;
+            border-color: #2d5a7b;
+        }
+
+        body.dark-mode .form-control,
+        body.dark-mode .form-select {
+            background-color: #2d2d2d;
+            color: #e0e0e0;
+            border-color: #444;
+        }
+
+        body.dark-mode .form-control:focus,
+        body.dark-mode .form-select:focus {
+            background-color: #333;
+            color: #e0e0e0;
+            border-color: #6c9eff;
+        }
+
+        /* Dark Mode Toggle Button */
+        .dark-mode-toggle {
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode-toggle:hover {
+            transform: rotate(20deg);
+        }
     </style>
 
 </head>
@@ -32,7 +112,14 @@
         <div class="container">
             <a href="/" class="navbar-brand">E-Commerce</a>
 
-                    <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    {{-- Dark Mode Toggle --}}
+                    <button class="btn btn-outline-light dark-mode-toggle"
+                            id="darkModeToggle"
+                            title="Toggle Dark Mode">
+                        <i class="bi bi-moon-fill"></i>
+                    </button>
+
             {{-- Cart Button --}}
             <a href="/cart" class="btn btn-outline-light">
                 🛒 Cart
@@ -91,5 +178,37 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    {{-- Dark Mode Toggle Script - ADD THIS --}}
+    <script>
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const toggleIcon = darkModeToggle.querySelector('i');
+
+        // Apply saved theme on page load
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            toggleIcon.classList.remove('bi-moon-fill');
+            toggleIcon.classList.add('bi-sun-fill');
+        }
+
+        // Toggle dark mode on button click
+        darkModeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+
+            // Update icon
+            if (document.body.classList.contains('dark-mode')) {
+                toggleIcon.classList.remove('bi-moon-fill');
+                toggleIcon.classList.add('bi-sun-fill');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                toggleIcon.classList.remove('bi-sun-fill');
+                toggleIcon.classList.add('bi-moon-fill');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+
 </body>
 </html>
